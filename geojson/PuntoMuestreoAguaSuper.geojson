@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "PuntoMuestreoAguaSuper",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "OBJECTID": 1, "EXPEDIENTE": "LAM 1437", "OPERADOR": "PETROLCO S. A.", "PROYECTO": "BLOQUE TAPIR", "NUM_ACT_AD": "807", "FEC_ACT_AD": "1997-09-04T00:00:00Z", "ART_ACT_AD": " ", "VEREDA": "Algarrobo", "MUNICIPIO": "85230", "DEPTO": "85", "CAR": 1026.0, "NOMBRE": "Piscina 2 - MG2", "ID_PUNTO_M": "Piscina 2 - MG2", "TIPO_PUNTO": 7001, "OCASIONAL": " ", "FC_MON_AGU": null, "ID_ACT_REL": " ", "CATE_MONIT": 8015.0, "TIP_FU_SUP": null, "NOM_C_AG": " ", "T_CAUDAL": 0.0, "AH": " ", "ZH": " ", "SZH": " ", "N_NV_SUB": " ", "C_NV_SUB": " ", "N_MIC_CUE": " ", "C_MIC_CUE": " ", "OBSERV": " ", "COTA": 0.0, "COOR_ESTE": 1246444.25, "COOR_NORTE": 1051675.75 }, "geometry": { "type": "Point", "coordinates": [ -71.85561122468792, 5.059694385265963 ] } },
+{ "type": "Feature", "properties": { "OBJECTID": 3, "EXPEDIENTE": "LAM 1437", "OPERADOR": "PETROLCO S. A.", "PROYECTO": "BLOQUE TAPIR", "NUM_ACT_AD": "807", "FEC_ACT_AD": "1997-09-04T00:00:00Z", "ART_ACT_AD": " ", "VEREDA": "Algarrobo", "MUNICIPIO": "85230", "DEPTO": "85", "CAR": 1026.0, "NOMBRE": "Piscina 4 - MG4", "ID_PUNTO_M": "Piscina 4 - MG4", "TIPO_PUNTO": 7001, "OCASIONAL": " ", "FC_MON_AGU": null, "ID_ACT_REL": " ", "CATE_MONIT": 8015.0, "TIP_FU_SUP": null, "NOM_C_AG": " ", "T_CAUDAL": 0.0, "AH": " ", "ZH": " ", "SZH": " ", "N_NV_SUB": " ", "C_NV_SUB": " ", "N_MIC_CUE": " ", "C_MIC_CUE": " ", "OBSERV": " ", "COTA": 0.0, "COOR_ESTE": 1245755.63, "COOR_NORTE": 1051126.22 }, "geometry": { "type": "Point", "coordinates": [ -71.861833443107002, 5.05474999403721 ] } }
+]
+}

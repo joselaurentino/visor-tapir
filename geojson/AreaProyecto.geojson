@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "AreaProyecto",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "OBJECTID": 1, "EXPEDIENTE": "LAM 1437", "SECTOR": 101.0, "OPERADOR": "PETROLCO S.A.", "PROYECTO": "BLOQUE EXPLORATORIO TAPIR", "NUM_ACT_AD": "0807", "FEC_ACT_AD": "1997-04-09T00:00:00Z", "ART_ACT_AD": "Articulo Primero", "CONTRATO": "TAPIR", "DESCRIP": "Área de perforación exploratoria Bloue Tapir", "NOMENCLAT": "APE Bloque Tapir", "OBSERV": null, "AREA_HA": 746.90437062840806, "SHAPE_Length": 12223.562358623898, "SHAPE_Area": 7469043.7062840806 }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ -71.853835849932679, 5.077836694108327 ], [ -71.840954558997936, 5.07779201388459 ], [ -71.845513750958915, 5.058733235969882 ], [ -71.857247784012984, 5.04375419946277 ], [ -71.869033669513072, 5.039644121990485 ], [ -71.874026817281532, 5.042609966262212 ], [ -71.853835849932679, 5.077836694108327 ] ] ] ] } }
+]
+}

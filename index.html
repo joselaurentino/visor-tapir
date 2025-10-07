@@ -1,0 +1,330 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8"/>
+<title>Visor Tapir - Arrow Exploración</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+  #map { position:absolute; top:0; bottom:0; right:0; left:0; }
+  body { margin:0; padding:0; font-family:Arial, sans-serif; }
+</style>
+</head><body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map = L.map('map');
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+var overlays = {};
+
+fetch('geojson/PuntoMuestreoAguaSuper.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['PuntoMuestreoAguaSuper'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/TransectoMuestreoFauna.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['TransectoMuestreoFauna'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/PuntoMuestreoFauna.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['PuntoMuestreoFauna'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/PuntoMuestreoFlora.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['PuntoMuestreoFlora'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/ZonificacionManejo_Lineal.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['ZonificacionManejo_Lineal'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/ZonificacionManejo_Puntual.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['ZonificacionManejo_Puntual'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/T_1_DirtyAreas.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['T_1_DirtyAreas'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/T_1_LineErrors.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['T_1_LineErrors'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/T_2_DirtyAreas.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['T_2_DirtyAreas'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/T_2_LineErrors.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['T_2_LineErrors'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/InfraProyectoPT.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['InfraProyectoPT'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/InfraProyectoPG.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['InfraProyectoPG'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/InfraProyectoLN.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['InfraProyectoLN'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/AreaProyecto.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['AreaProyecto'] = lyr;
+    lyr.addTo(map);
+  });
+fetch('geojson/AreaInfluencia.geojson')
+  .then(r => r.json())
+  .then(d => {
+    var lyr = L.geoJSON(d, {
+      style: feature => {
+        let geomType = feature.geometry.type;
+        if (geomType.includes('Line')) return {color: 'red', weight: 2};
+        if (geomType.includes('Polygon')) return {color: 'orange', weight: 1, fillOpacity: 0.3};
+        return {color: 'blue', radius: 4, fillColor: 'cyan', fillOpacity: 0.7};
+      },
+      pointToLayer: (feat, latlng) => L.circleMarker(latlng),
+      onEachFeature: (feat, l) => l.bindPopup(
+        Object.entries(feat.properties)
+          .map(([k,v]) => `<b>${k}</b>: ${v}`)
+          .join("<br>")
+      )
+    });
+    overlays['AreaInfluencia'] = lyr;
+    lyr.addTo(map);
+  });
+setTimeout(() => {
+  var bounds = [[4.760350228611396, -72.02244639741757], [5.131154821274927, -71.41998802707444]];
+  map.fitBounds(bounds);
+  L.control.layers(null, overlays, {collapsed:false}).addTo(map);
+}, 2500);
+
+</script>
+</body></html>

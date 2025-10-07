@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "InfraProyectoPT",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "OBJECTID": 1, "EXPEDIENTE": "LAM 1437", "OPERADOR": "PETROLCO S.A", "PROYECTO": "BLOQUE EXPLORATORIO TAPIR", "NUM_ACT_AD": "807", "FEC_ACT_AD": "1997-09-04T00:00:00Z", "ART_ACT_AD": "", "TIPO_INFRA": "Pozo Hidrocarburos", "ID_INFRA_PT": "Pozo-1-3", "CARACTER": "Inactiva", "ESTADO": 501.0, "ADECUACION": 602.0, "TIPO_ADEC": "", "CALIDAD": 60300.0, "REQU_OCUP": " ", "OBSERV": "Locación de los pozos Mateguafa 1 y 3. Información como infraestructura asociada.", "COOR_ESTE": 914066.87, "COOR_NORTE": 1052187.01 }, "geometry": { "type": "Point", "coordinates": [ -71.8524440410376, 5.067665929737006 ] } },
+{ "type": "Feature", "properties": { "OBJECTID": 2, "EXPEDIENTE": "LAM 1437", "OPERADOR": "PETROLCO S.A", "PROYECTO": "BLOQUE EXPLORATORIO TAPIR", "NUM_ACT_AD": "807", "FEC_ACT_AD": "1997-09-04T00:00:00Z", "ART_ACT_AD": "", "TIPO_INFRA": "Pozo Hidrocarburos", "ID_INFRA_PT": "Pozo-2A", "CARACTER": "Inactiva", "ESTADO": 501.0, "ADECUACION": 601.0, "TIPO_ADEC": "Taponamiento y abandono de pozo", "CALIDAD": 60300.0, "REQU_OCUP": " ", "OBSERV": "Pozo Mateguafa 2A", "COOR_ESTE": 913733.92, "COOR_NORTE": 1051328.66 }, "geometry": { "type": "Point", "coordinates": [ -71.855437086788783, 5.059900997831999 ] } },
+{ "type": "Feature", "properties": { "OBJECTID": 3, "EXPEDIENTE": "LAM 1437", "OPERADOR": "PETROLCO S.A", "PROYECTO": "BLOQUE EXPLORATORIO TAPIR", "NUM_ACT_AD": "807", "FEC_ACT_AD": "1997-09-04T00:00:00Z", "ART_ACT_AD": "", "TIPO_INFRA": "Pozo Hidrocarburos", "ID_INFRA_PT": "Pozo-4", "CARACTER": "Inactiva", "ESTADO": 501.0, "ADECUACION": 601.0, "TIPO_ADEC": "Taponamiento y abandono de pozo", "CALIDAD": 60300.0, "REQU_OCUP": " ", "OBSERV": "Pozo Mateguafa 4", "COOR_ESTE": 913064.95, "COOR_NORTE": 1050753.05 }, "geometry": { "type": "Point", "coordinates": [ -71.861463074830397, 5.054688981286395 ] } }
+]
+}
